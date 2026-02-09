@@ -1,1 +1,22 @@
 simply use hiredis as kids client
+
+# loggen
+
+loggen is a tool to generate sample logs and send them to kids.
+
+Usage: ./loggen [options]
+
+Options:
+  -s, --socket <file>   unix socket of kids
+  -h, --host <host>     host of kids (default 127.0.0.1)
+  -p, --port <port>     port of kids (default 3388)
+  -t, --topic <topic>   topic of log send to kids (default "loggen")
+  -f, --format <fmt>    output format: 'json' or 'text' (default 'text')
+  -r, --rate <rate>     sending rate in msg/s (default 0, no limit)
+  -n, --num <num>       number of logs send to kids (default -1 means infinite)
+  -q, --quiet           don't print logs on screen
+  -H, --help            print help and quit
+
+Examples:
+  ./loggen -f json -r 100
+  ./loggen -h 127.0.0.1 -p 3388 -n 1000
